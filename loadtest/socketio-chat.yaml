@@ -1,0 +1,23 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 20
+      name: warm up
+    - duration: 60
+      arrivalRate: 50
+      name: sustained
+  engines:
+    socketio:
+      transports: ["websocket"]
+scenarios:
+  - engine: "socketio"
+    flow:
+      - emit:
+          channel: "chat:message"
+          data: { text: "hello from artillery" }
+      - think: 1
+      - emit:
+          channel: "chat:message"
+          data: { text: "still here 🚀" }
+      - think: 1
